@@ -53,10 +53,7 @@ void main() {
         ); // biarkan controller sync
       });
 
-      // ============================================
-      // Test Positif
-      // ============================================
-      test('Positif - Menyimpan data log baru ke cloud database', () async {
+      test('Save new data log to cloud database', () async {
         final countBefore = await mongo.fetch(
           'logs',
           where.eq('userId', authService.currentUser!.id),
@@ -74,7 +71,7 @@ void main() {
       });
 
       test(
-        'Positif - Memperbarui data log yang ada di cloud database',
+        'Update data log that exixst in cloud database',
         () async {
           await Future.delayed(const Duration(milliseconds: 500));
           await controller.updateLog(
@@ -93,7 +90,7 @@ void main() {
         },
       );
 
-      test('Positif - Menghapus data log dari cloud database', () async {
+      test('Delete data log dari cloud database', () async {
         final countBefore = await mongo.fetch(
           'logs',
           where.eq('userId', authService.currentUser!.id),
@@ -110,10 +107,7 @@ void main() {
         expect(countAfter.length, countBefore.length - 1);
       });
 
-      // ============================================
-      // Test Negatif
-      // ============================================
-      test('Negatif - Data ganda ekstrem tidak crash', () async {
+      test('Duplicate data', () async {
         final largeString = List.filled(5000, 'A').join();
         await controller.addLog('Bad Data', largeString, 'Cat');
         await Future.delayed(const Duration(seconds: 1));
