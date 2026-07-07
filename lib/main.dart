@@ -8,6 +8,7 @@ import 'package:logbook_010/features/services/mongo_services.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Hive.initFlutter();
   await dotenv.load(fileName: ".env");
 

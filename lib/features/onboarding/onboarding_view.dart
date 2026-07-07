@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:logbook_010/features/auth/login_view.dart';
+import 'package:logbook_010/features/vision/vision_view.dart';
 
 class OnboardingView extends StatefulWidget {
   const OnboardingView({super.key});
@@ -31,6 +32,8 @@ class _OnboardingViewState extends State<OnboardingView> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isLastPage = _currentPage == _onboardingData.length - 1;
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -79,12 +82,43 @@ class _OnboardingViewState extends State<OnboardingView> {
                   ),
                 ),
                 const SizedBox(height: 32),
+                if (isLastPage) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const VisionView(),
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: Colors.blue),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                      ),
+                      icon: const Icon(Icons.visibility),
+                      label: const Text(
+                        "Coba Fitur Vision",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 // Full Width Button
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      if (_currentPage == _onboardingData.length - 1) {
+                      if (isLastPage) {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
@@ -107,9 +141,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                       elevation: 0,
                     ),
                     child: Text(
-                      _currentPage == _onboardingData.length - 1
-                          ? "Login"
-                          : "Next",
+                      isLastPage ? "Login" : "Next",
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
